@@ -3,6 +3,8 @@
 import Image from "next/image"
 import { useEffect, useRef } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { reopenWindows } from "./useWindowOpen"
 
 const items = [
     { label: "Home", file: "home.svg", href: "/" },
@@ -12,6 +14,7 @@ const items = [
 ]
 
 export default function DesktopSidebar() {
+    const pathname = usePathname()
     const audioRef = useRef<HTMLAudioElement | null>(null)
 
     useEffect(() => {
@@ -35,7 +38,10 @@ export default function DesktopSidebar() {
                 <Link
                     key={item.label}
                     href={item.href}
-                    onClick={playClick}
+                    onClick={() => {
+                        playClick()
+                        if (pathname === item.href) reopenWindows()
+                    }}
                     className="flex flex-col items-center justify-center transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
                     style={{ width: 76, gap: 10 }}
                 >

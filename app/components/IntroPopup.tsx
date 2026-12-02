@@ -1,8 +1,15 @@
+"use client"
+
 import Image from "next/image"
-import { Minus, Square, X } from "lucide-react"
+import { X } from "lucide-react"
 import SoundLink from "./SoundLink"
+import { useWindowOpen } from "./useWindowOpen"
 
 export default function IntroPopup() {
+    const { open, close } = useWindowOpen()
+
+    if (!open) return null
+
     return (
         <div className="relative z-10 px-8 pt-6 md:absolute md:right-10 md:top-10 md:w-[545px] md:px-0">
             <div
@@ -39,11 +46,14 @@ export default function IntroPopup() {
                         </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0 text-black">
-                        <Minus size={12} strokeWidth={2.5} />
-                        <Square size={11} strokeWidth={2.5} />
+                    <button
+                        type="button"
+                        onClick={close}
+                        aria-label="Close window"
+                        className="-m-1 shrink-0 rounded-[4px] p-1 text-black transition-colors duration-200 hover:bg-[#DAD0B5]"
+                    >
                         <X size={12} strokeWidth={2.5} />
-                    </div>
+                    </button>
                 </div>
 
                 <div className="px-5 py-4">

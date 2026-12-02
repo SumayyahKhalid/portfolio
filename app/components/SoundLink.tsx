@@ -9,6 +9,7 @@ type Props = {
     children: React.ReactNode
     className?: string
     style?: React.CSSProperties
+    ariaLabel?: string
 }
 
 export default function SoundLink({
@@ -16,6 +17,7 @@ export default function SoundLink({
     children,
     className = "",
     style,
+    ariaLabel,
 }: Props) {
     const audioRef = useRef<HTMLAudioElement | null>(null)
     const router = useRouter()
@@ -45,10 +47,9 @@ export default function SoundLink({
             onClick={handleClick}
             className={className}
             style={style}
+            aria-label={ariaLabel}
         >
             {children}
         </Link>
     )
 }
-
-

@@ -1,5 +1,8 @@
+"use client"
+
 import Image from "next/image"
-import { Minus, Square, X } from "lucide-react"
+import { X } from "lucide-react"
+import { useWindowOpen } from "./useWindowOpen"
 
 type Props = {
     title: React.ReactNode
@@ -18,6 +21,10 @@ export default function DesktopWindow({
     titleSize = "lg",
     fullHeight = false,
 }: Props) {
+    const { open, close } = useWindowOpen()
+
+    if (!open) return null
+
     return (
         <div
             className={`relative z-10 flex flex-col ${className}`}
@@ -51,11 +58,14 @@ export default function DesktopWindow({
                     </span>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2 text-black">
-                    <Minus size={titleSize === "lg" ? 18 : 12} strokeWidth={2.5} />
-                    <Square size={titleSize === "lg" ? 16 : 11} strokeWidth={2.5} />
+                <button
+                    type="button"
+                    onClick={close}
+                    aria-label="Close window"
+                    className="-m-1 shrink-0 rounded-[4px] p-1 text-black transition-colors duration-200 hover:bg-[#DAD0B5]"
+                >
                     <X size={titleSize === "lg" ? 18 : 12} strokeWidth={2.5} />
-                </div>
+                </button>
             </div>
 
             <div

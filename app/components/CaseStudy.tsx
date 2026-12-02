@@ -4,8 +4,12 @@ import Image from "next/image"
 import { motion, useInView, useMotionValue, useSpring } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
-const mono = "var(--font-inconsolata)"
-const sans = "var(--font-open-sans)"
+/* Text colour can be overridden with --cs-ink and --cs-ink-soft (dark sections).
+   Fonts can be overridden per case study with --cs-heading, --cs-body and --cs-label. */
+const mono = "var(--cs-label, var(--font-inconsolata))"
+const sans = "var(--cs-body, var(--font-open-sans))"
+const heading = "var(--cs-heading, var(--font-open-sans))"
+const headingWeight = "var(--cs-heading-weight, 700)" as unknown as number
 
 export function Reveal({
     children,
@@ -32,10 +36,24 @@ export function Reveal({
 export function Section({
     id,
     children,
+    ruled = false,
 }: {
     id?: string
     children: React.ReactNode
+    /* Thin line above the section and tighter spacing. Used on the Failure Museum. */
+    ruled?: boolean
 }) {
+    if (ruled) {
+        return (
+            <section
+                id={id}
+                className="mt-16 scroll-mt-20 pt-12"
+                style={{ borderTop: "1px solid var(--cs-line)" }}
+            >
+                {children}
+            </section>
+        )
+    }
     return (
         <section id={id} className="mt-24 scroll-mt-20 md:mt-32">
             {children}
@@ -48,30 +66,34 @@ export function SectionHeader({
     title,
     intro,
 }: {
-    label: string
+    label?: string
     title: string
-    intro: string
+    intro?: string
 }) {
     return (
         <Reveal>
-            <p
-                className="text-[12px] font-bold uppercase tracking-[0.14em]"
-                style={{ fontFamily: mono, color: "var(--cs-accent)" }}
-            >
-                {label}
-            </p>
+            {label && (
+                <p
+                    className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em]"
+                    style={{ fontFamily: mono, color: "var(--cs-accent)" }}
+                >
+                    {label}
+                </p>
+            )}
             <h2
-                className="mt-3 text-[28px] font-bold leading-[1.25] md:text-[34px]"
-                style={{ fontFamily: sans, color: "#000000" }}
+                className="cs-h2 text-[28px] leading-[1.2] md:text-[34px]"
+                style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
             >
                 {title}
             </h2>
-            <p
-                className="mt-4 text-[18px] leading-[1.6]"
-                style={{ fontFamily: sans, color: "rgba(0,0,0,0.58)" }}
-            >
-                {intro}
-            </p>
+            {intro && (
+                <p
+                    className="cs-intro mt-4 text-[18px] leading-[1.6]"
+                    style={{ fontFamily: sans, color: "var(--cs-ink-soft, rgba(0,0,0,0.58))" }}
+                >
+                    {intro}
+                </p>
+            )}
         </Reveal>
     )
 }
@@ -81,7 +103,7 @@ export function Body({ children }: { children: React.ReactNode }) {
         <Reveal>
             <p
                 className="mt-6 text-[16px] leading-[1.75]"
-                style={{ fontFamily: sans, color: "#000000" }}
+                style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
             >
                 {children}
             </p>
@@ -89,13 +111,19 @@ export function Body({ children }: { children: React.ReactNode }) {
     )
 }
 
-export function Insight({ children }: { children: React.ReactNode }) {
+export function Insight({
+    children,
+    tight = false,
+}: {
+    children: React.ReactNode
+    tight?: boolean
+}) {
     return (
         <Reveal>
-            <div className="my-16">
+            <div className={tight ? "mt-10" : "my-16"}>
                 <p
-                    className="text-[26px] font-bold leading-[1.4] md:text-[32px]"
-                    style={{ fontFamily: sans, color: "#000000" }}
+                    className="cs-insight text-[26px] leading-[1.35] md:text-[32px]"
+                    style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
                 >
                     {children}
                 </p>
@@ -128,7 +156,7 @@ export function Callout({
                 )}
                 <div
                     className="text-[19px] font-semibold leading-[1.55]"
-                    style={{ fontFamily: sans, color: "#000000" }}
+                    style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
                 >
                     {children}
                 </div>
@@ -178,14 +206,14 @@ export function StatRow({
                         style={{ borderTop: "2px solid var(--cs-accent)" }}
                     >
                         <p
-                            className="text-[44px] font-bold leading-none md:text-[52px]"
-                            style={{ fontFamily: sans, color: "#000000" }}
+                            className="cs-stat text-[44px] leading-none md:text-[52px]"
+                            style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
                         >
-                            <CountUp value={s.value} />
+                            {s.value}
                         </p>
                         <p
                             className="mt-4 text-[14px] leading-[1.55]"
-                            style={{ fontFamily: sans, color: "rgba(0,0,0,0.65)" }}
+                            style={{ fontFamily: sans, color: "var(--cs-ink-soft, rgba(0,0,0,0.65))" }}
                         >
                             {s.label}
                         </p>
@@ -215,7 +243,7 @@ export function Feature({
                 <div className="flex flex-wrap items-center gap-3 pt-5">
                     <p
                         className="text-[12px] font-bold uppercase tracking-[0.14em]"
-                        style={{ fontFamily: mono, color: "#000000" }}
+                        style={{ fontFamily: mono, color: "var(--cs-ink, #000000)" }}
                     >
                         {label}
                     </p>
@@ -223,7 +251,7 @@ export function Feature({
                         className="rounded-[18px] px-3 py-1 text-[11px] font-bold"
                         style={{
                             fontFamily: mono,
-                            color: "rgba(0,0,0,0.6)",
+                            color: "var(--cs-ink-soft, rgba(0,0,0,0.6))",
                             background: "var(--cs-pill)",
                         }}
                     >
@@ -232,7 +260,7 @@ export function Feature({
                 </div>
                 <p
                     className="mt-3 max-w-[68ch] text-[16px] leading-[1.7]"
-                    style={{ fontFamily: sans, color: "#000000" }}
+                    style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
                 >
                     {text}
                 </p>
@@ -241,16 +269,36 @@ export function Feature({
     )
 }
 
-export function Shot({ src, alt = "" }: { src: string; alt?: string }) {
+export function Shot({
+    src,
+    alt = "",
+    width = 1300,
+    height = 730,
+}: {
+    src: string
+    alt?: string
+    /* Pass the image's real size so the rounded frame matches its shape. */
+    width?: number
+    height?: number
+}) {
     return (
         <Reveal>
-            <Image
-                src={src}
-                alt={alt}
-                width={1300}
-                height={730}
-                className="mt-12 w-full rounded-[14px]"
-            />
+            {/* The wrapper does the rounding: SVG images don't always clip their own corners. */}
+            <div
+                className="mx-auto mt-12 overflow-hidden rounded-[14px]"
+                style={{
+                    aspectRatio: `${width} / ${height}`,
+                    width: `min(100%, calc((88vh - 200px) * ${width} / ${height}))`,
+                }}
+            >
+                <Image
+                    src={src}
+                    alt={alt}
+                    width={width}
+                    height={height}
+                    className="h-full w-full"
+                />
+            </div>
         </Reveal>
     )
 }
@@ -284,7 +332,7 @@ export function ScreenGrid({
                     {s.caption && (
                         <p
                             className="mx-auto mt-3 max-w-[220px] text-[12px] leading-[1.4]"
-                            style={{ fontFamily: mono, color: "rgba(0,0,0,0.6)" }}
+                            style={{ fontFamily: mono, color: "var(--cs-ink-soft, rgba(0,0,0,0.6))" }}
                         >
                             {s.caption}
                         </p>
@@ -327,7 +375,7 @@ export function ScreenMarquee({
                                     className="mt-3 text-[12px] leading-[1.4]"
                                     style={{
                                         fontFamily: mono,
-                                        color: "rgba(0,0,0,0.6)",
+                                        color: "var(--cs-ink-soft, rgba(0,0,0,0.6))",
                                     }}
                                 >
                                     {s.caption}
@@ -355,14 +403,14 @@ export function DecisionGrid({
                         style={{ borderTop: "1px solid var(--cs-line)" }}
                     >
                         <h3
-                            className="text-[19px] font-bold leading-[1.35]"
-                            style={{ fontFamily: sans, color: "#000000" }}
+                            className="cs-h3 text-[20px] leading-[1.3]"
+                            style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
                         >
                             {item.title}
                         </h3>
                         <p
                             className="text-[15px] leading-[1.7]"
-                            style={{ fontFamily: sans, color: "rgba(0,0,0,0.75)" }}
+                            style={{ fontFamily: sans, color: "var(--cs-ink-soft, rgba(0,0,0,0.75))" }}
                         >
                             {item.text}
                         </p>
@@ -409,13 +457,13 @@ export function Step({
                     </p>
                     <h3
                         className="mt-1 text-[20px] font-bold"
-                        style={{ fontFamily: sans, color: "#000000" }}
+                        style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
                     >
                         {title}
                     </h3>
                     <div
                         className="mt-3 text-[16px] leading-[1.7]"
-                        style={{ fontFamily: sans, color: "#000000" }}
+                        style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
                     >
                         {children}
                     </div>
@@ -440,12 +488,213 @@ export function Clip({ src, caption }: { src: string; caption?: string }) {
                 {caption && (
                     <p
                         className="mt-3 text-[13px]"
-                        style={{ fontFamily: mono, color: "rgba(0,0,0,0.6)" }}
+                        style={{ fontFamily: mono, color: "var(--cs-ink-soft, rgba(0,0,0,0.6))" }}
                     >
                         {caption}
                     </p>
                 )}
             </div>
         </Reveal>
+    )
+}
+/* Final screens with a switch to see the wireframe underneath each one. */
+export function ScreenToggle({
+    screens,
+}: {
+    screens: {
+        label: string
+        title: string
+        text: string
+        final: string
+        wire: string
+    }[]
+}) {
+    const [i, setI] = useState(0)
+    const [view, setView] = useState<"final" | "wire">("final")
+    const s = screens[i]
+
+    return (
+        <Reveal>
+            <div
+                className="mx-auto mt-12"
+                style={{ maxWidth: "min(100%, calc((88vh - 290px) * 1440 / 1024))" }}
+            >
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-wrap gap-2" role="tablist">
+                        {screens.map((x, k) => (
+                            <button
+                                key={x.label}
+                                type="button"
+                                role="tab"
+                                aria-selected={k === i}
+                                onClick={() => setI(k)}
+                                className="rounded-[18px] px-3 py-1 text-[12px] font-bold transition-colors"
+                                style={{
+                                    fontFamily: mono,
+                                    background:
+                                        k === i ? "var(--cs-accent)" : "var(--cs-pill)",
+                                    color: k === i ? "#FFFFFF" : "var(--cs-ink-soft, rgba(0,0,0,0.65))",
+                                }}
+                            >
+                                {x.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div
+                        className="flex shrink-0 rounded-[18px] p-1"
+                        style={{ background: "var(--cs-pill)" }}
+                    >
+                        {(["wire", "final"] as const).map((v) => (
+                            <button
+                                key={v}
+                                type="button"
+                                aria-pressed={view === v}
+                                onClick={() => setView(v)}
+                                className="rounded-[14px] px-4 py-1 text-[12px] font-bold transition-colors"
+                                style={{
+                                    fontFamily: mono,
+                                    background: view === v ? "#FFFFFF" : "transparent",
+                                    color: view === v ? "#111111" : "var(--cs-ink-soft, rgba(0,0,0,0.55))",
+                                }}
+                            >
+                                {v === "wire" ? "Wireframe" : "Final"}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                <div
+                    className="relative mt-5 aspect-[1440/1024] w-full overflow-hidden rounded-[14px] bg-white"
+                    style={{ border: "1px solid var(--cs-line)" }}
+                >
+                    <Image
+                        key={s.final}
+                        src={s.final}
+                        alt={`${s.title}, final design`}
+                        fill
+                        sizes="(max-width: 780px) 100vw, 780px"
+                        className={`object-cover transition-opacity duration-300 ${view === "final" ? "opacity-100" : "opacity-0"}`}
+                    />
+                    <Image
+                        key={s.wire}
+                        src={s.wire}
+                        alt={`${s.title}, wireframe`}
+                        fill
+                        sizes="(max-width: 780px) 100vw, 780px"
+                        className={`object-cover transition-opacity duration-300 ${view === "wire" ? "opacity-100" : "opacity-0"}`}
+                    />
+                </div>
+
+                <h3
+                    className="cs-h3 mt-5 text-[20px] leading-[1.3]"
+                    style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
+                >
+                    {s.title}
+                </h3>
+                <p
+                    className="mt-2 max-w-[68ch] text-[16px] leading-[1.7]"
+                    style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
+                >
+                    {s.text}
+                </p>
+            </div>
+        </Reveal>
+    )
+}
+
+/* Live Figma prototype. Shows a poster until someone clicks, so the heavy
+   Figma embed only loads for people who actually want to try it. Hovering
+   the poster shows the same cursor pill as the chicks and the Ghibli TV. */
+export function PrototypeEmbed({
+    src,
+    openHref,
+    poster,
+    alt = "",
+}: {
+    src: string
+    openHref: string
+    poster: string
+    alt?: string
+}) {
+    const [live, setLive] = useState(false)
+    const [hovering, setHovering] = useState(false)
+    const [pos, setPos] = useState({ x: 0, y: 0 })
+
+    return (
+        <div
+            className="mx-auto mt-4"
+            style={{ maxWidth: "min(100%, calc((88vh - 175px) * 1440 / 1024))" }}
+        >
+            <div
+                className="relative aspect-[1440/1024] w-full overflow-hidden rounded-[14px] bg-white"
+                style={{ border: "1px solid var(--cs-line)" }}
+            >
+                {live ? (
+                    <iframe
+                        src={src}
+                        title={alt || "Live prototype"}
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full"
+                        style={{ border: 0 }}
+                    />
+                ) : (
+                    <button
+                        type="button"
+                        onClick={() => setLive(true)}
+                        onMouseEnter={() => setHovering(true)}
+                        onMouseLeave={() => setHovering(false)}
+                        onMouseMove={(e) => {
+                            const r = e.currentTarget.getBoundingClientRect()
+                            setPos({ x: e.clientX - r.left, y: e.clientY - r.top })
+                        }}
+                        className="absolute inset-0 block h-full w-full cursor-none transition-transform duration-300 ease-out hover:scale-[1.01] active:scale-[0.99]"
+                        aria-label="Click to try the live prototype"
+                    >
+                        <Image
+                            src={poster}
+                            alt={alt}
+                            fill
+                            priority
+                            sizes="(max-width: 780px) 100vw, 780px"
+                            className="object-cover"
+                        />
+
+                        {hovering && (
+                            <span
+                                className="pointer-events-none absolute z-50 whitespace-nowrap"
+                                style={{
+                                    left: pos.x + 14,
+                                    top: pos.y + 14,
+                                    background: "#B9CBA4",
+                                    border: "1px solid #000000",
+                                    borderRadius: 999,
+                                    padding: "6px 16px",
+                                    fontFamily: mono,
+                                    fontWeight: 700,
+                                    fontSize: 12,
+                                    color: "var(--cs-ink, #000000)",
+                                }}
+                            >
+                                Click to try the live prototype
+                            </span>
+                        )}
+                    </button>
+                )}
+            </div>
+            <div
+                className="mt-2 flex justify-end text-[12px]"
+                style={{ fontFamily: mono, color: "var(--cs-ink-soft, rgba(0,0,0,0.6))" }}
+            >
+                <a
+                    href={openHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-2"
+                >
+                    Open full screen
+                </a>
+            </div>
+        </div>
     )
 }

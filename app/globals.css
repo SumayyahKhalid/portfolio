@@ -69,3 +69,9 @@ select,
 textarea {
   cursor: url('/cursor-pointer.png') 12 4, pointer;
 }
+/* Smaller type for case studies that opt in with data-cs-compact. */
+[data-cs-compact] .cs-h2 { font-size: 28px; }
+[data-cs-compact] .cs-intro { font-size: 16px; }
+[data-cs-compact] .cs-insight { font-size: 24px; }
+[data-cs-compact] .cs-stat { font-size: 40px; }
+[data-cs-compact] .cs-h3 { font-size: 18px; }

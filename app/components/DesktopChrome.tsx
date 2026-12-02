@@ -3,6 +3,7 @@ import NoiseGrain from "./NoiseGrain"
 import TimezoneClock from "./TimezoneClock"
 import DesktopSidebar from "./DesktopSidebar"
 import SoundLink from "./SoundLink"
+import AllClosedPrompt from "./AllClosedPrompt"
 
 export default function DesktopChrome({
     children,
@@ -65,6 +66,8 @@ export default function DesktopChrome({
                 <DesktopSidebar />
                 {children}
             </div>
+
+            <AllClosedPrompt />
         </main>
     )
 }

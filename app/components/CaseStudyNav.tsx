@@ -4,13 +4,24 @@ import { useEffect, useRef, useState } from "react"
 
 type Item = { id: string; label: string }
 
-export default function CaseStudyNav({ items }: { items: Item[] }) {
+export default function CaseStudyNav({
+    items,
+    variant = "tabs",
+    font = "var(--font-inconsolata)",
+}: {
+    items: Item[]
+    /* Font for the section names, so they can match the case study. */
+    font?: string
+    /* "list" is a vertical list (used in its own little window); "tabs" is the bar on top. */
+    variant?: "tabs" | "list"
+}) {
     const [active, setActive] = useState(items[0]?.id)
     const navRef = useRef<HTMLDivElement | null>(null)
     const scrollerRef = useRef<HTMLElement | null>(null)
 
     useEffect(() => {
-        let el = navRef.current?.parentElement
+        const anchor = document.getElementById(items[0]?.id) ?? navRef.current
+        let el = anchor?.parentElement
         while (el) {
             const overflow = getComputedStyle(el).overflowY
             if (overflow === "auto" || overflow === "scroll") break
@@ -47,6 +58,47 @@ export default function CaseStudyNav({ items }: { items: Item[] }) {
             scroller.scrollTop -
             12
         scroller.scrollTo({ top, behavior: "smooth" })
+        // check again once the smooth scroll settles, in case images above loaded
+        window.setTimeout(() => {
+            const again =
+                section.getBoundingClientRect().top -
+                scroller.getBoundingClientRect().top +
+                scroller.scrollTop -
+                12
+            if (Math.abs(again - scroller.scrollTop) > 4)
+                scroller.scrollTo({ top: again, behavior: "smooth" })
+        }, 700)
+    }
+
+    if (variant === "list") {
+        return (
+            <nav ref={navRef} aria-label="Sections">
+                <ul className="flex flex-col gap-3 py-1">
+                    {items.map((item) => {
+                        const on = active === item.id
+                        return (
+                            <li key={item.id}>
+                                <button
+                                    type="button"
+                                    onClick={() => go(item.id)}
+                                    aria-current={on ? "true" : undefined}
+                                    className="origin-left text-left transition-all duration-200 hover:scale-105 hover:opacity-100"
+                                    style={{
+                                        fontFamily: font,
+                                        fontSize: 15,
+                                        fontWeight: on ? 600 : 500,
+                                        color: "#000000",
+                                        opacity: on ? 1 : 0.45,
+                                    }}
+                                >
+                                    {item.label}
+                                </button>
+                            </li>
+                        )
+                    })}
+                </ul>
+            </nav>
+        )
     }
 
     return (
@@ -58,7 +110,7 @@ export default function CaseStudyNav({ items }: { items: Item[] }) {
             <div
                 className="flex w-full overflow-x-auto rounded-[10px]"
                 style={{
-                    fontFamily: "var(--font-inconsolata)",
+                    fontFamily: font,
                     border: "1px solid var(--cs-line, #C9BD91)",
                 }}
             >
@@ -66,7 +118,7 @@ export default function CaseStudyNav({ items }: { items: Item[] }) {
                     <button
                         key={item.id}
                         onClick={() => go(item.id)}
-                        className="flex-1 whitespace-nowrap px-5 py-2.5 text-[13px] font-bold transition-colors duration-200"
+                        className="flex-1 whitespace-nowrap px-3 py-2.5 text-[12px] font-bold transition-colors duration-200"
                         style={{
                             background:
                                 active === item.id

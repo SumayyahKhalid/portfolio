@@ -18,17 +18,6 @@ export default function WorkPage() {
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-10 px-6 py-6 md:grid-cols-2 md:px-8">
           <div className="flex flex-col gap-10">
             <ProjectCard
-              src="/projects/echo.webp"
-              alt="Echo"
-              width={943}
-              height={847}
-              title="Echo"
-              description="Echo brings people back to real-life connection through music, helping users discover local events and meet others with similar tastes."
-              tags={["Community", "March 2025"]}
-              href="/work/echo"
-            />
-
-            <ProjectCard
               src="/projects/failure-museum.webp"
               alt="The Failure Museum"
               width={943}
@@ -37,6 +26,17 @@ export default function WorkPage() {
               description="A space where academic mistakes are no longer hidden, but understood, turning moments of failure into opportunities for growth."
               tags={["3rd Place Winner", "March 2026"]}
               href="/work/failure-museum"
+            />
+
+            <ProjectCard
+              src="/projects/echo.webp"
+              alt="Echo"
+              width={943}
+              height={847}
+              title="Echo"
+              description="Echo brings people back to real-life connection through music, helping users discover local events and meet others with similar tastes."
+              tags={["Community", "March 2025"]}
+              href="/work/echo"
             />
           </div>
 

@@ -133,7 +133,7 @@ export default function FailureMuseumPage() {
                 Prototyping, branding, survey research
               </Meta>
               <Meta label="Team">
-                Amrit Nannar, Afeefa Malik, Victoria Leliveld
+                Sumayyah Khalid, Amrit Nannar, Afeefa Malik, Victoria Leliveld
               </Meta>
               <Meta label="Timeline">48 hours, March 2026</Meta>
               <Meta label="Result">3rd place, UXL Designathon</Meta>

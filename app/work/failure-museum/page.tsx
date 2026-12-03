@@ -307,7 +307,7 @@ export default function FailureMuseumPage() {
               </Placard>
             </div>
             <Body>
-              He also told us not to let it turn into “AI, but better.” So we
+              We also didn't want it to turn into “AI, but better.” So we
               built something that has nothing to do with AI.
             </Body>
           </Section>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Patrick_Hand, Inter } from "next/font/google";
 import { ArrowLeft } from "lucide-react";
 import DesktopChrome from "../../components/DesktopChrome";
 import DesktopWindow from "../../components/DesktopWindow";
@@ -8,13 +9,43 @@ import {
   Section,
   SectionHeader,
   Body,
-  Callout,
   Insight,
   StatRow,
-  Feature,
-  ScreenGrid,
   DecisionGrid,
+  PrototypeEmbed,
 } from "../../components/CaseStudy";
+
+/* GreenBuddies' own type, same as the app's brand guide. */
+const gbHand = Patrick_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-gb-hand",
+});
+const gbSans = Inter({
+  subsets: ["latin"],
+  variable: "--font-gb-sans",
+});
+
+const hand = "var(--font-gb-hand)";
+const sans = "var(--font-gb-sans)";
+const ink = "#22301A";
+const leaf = "#3F6B22";
+const cream = "#FEFAE0";
+/* The three steps of the app, coloured the same way everywhere on this page. */
+const find = "#A07A12";
+const snap = "#4F7A28";
+const learn = "#C2496A";
+
+const sections = [
+  { id: "overview", label: "Overview" },
+  { id: "problem", label: "Problem" },
+  { id: "research", label: "Research" },
+  { id: "define", label: "Define" },
+  { id: "ideate", label: "Ideate" },
+  { id: "design", label: "Design" },
+  { id: "try", label: "Try it" },
+  { id: "outcome", label: "Outcome" },
+];
 
 export default function GreenBuddiesPage() {
   return (
@@ -23,392 +54,681 @@ export default function GreenBuddiesPage() {
         title={
           <SoundLink href="/work" className="flex items-center gap-3">
             <ArrowLeft size={22} strokeWidth={2.5} />
-            Back.
+            <span style={{ fontFamily: sans, fontWeight: 600 }}>Back</span>
           </SoundLink>
         }
         fullHeight
-        className="mx-4 my-6 md:ml-[190px] md:mr-[6%] md:my-[4vh] md:mb-[8vh] md:h-[calc(100vh-12vh-26px)]"
+        className={`${gbHand.variable} ${gbSans.variable} mx-4 my-6 md:ml-[190px] md:mr-[6%] md:my-[4vh] md:mb-[8vh] md:h-[calc(100vh-12vh-26px)] lg:mr-[calc(2%+214px)]`}
       >
         <div
-          className="mx-auto max-w-[900px] px-6 py-6 md:px-0"
+          data-cs-compact
+          className={`${gbHand.variable} ${gbSans.variable} mx-auto max-w-[780px] px-6 py-6 md:px-0`}
           style={
             {
-              "--cs-fill": "#DCE8C4",
-              "--cs-line": "#B4CC8E",
-              "--cs-accent": "#7FA352",
-              "--cs-pill": "#E8F0D6",
+              "--cs-fill": cream,
+              "--cs-line": "#D5DFB8",
+              "--cs-accent": snap,
+              "--cs-pill": "#E6EFCF",
+              "--cs-heading": "var(--font-gb-hand)",
+              "--cs-heading-weight": "400",
+              "--cs-body": "var(--font-gb-sans)",
+              "--cs-label": "var(--font-gb-sans)",
+              "--cs-ink": ink,
+              "--cs-ink-soft": "rgba(34,48,26,0.64)",
+              color: ink,
             } as React.CSSProperties
           }
         >
-          <CaseStudyNav
-            items={[
-              { id: "context", label: "01.Context" },
-              { id: "research", label: "02.Research" },
-              { id: "problem", label: "03.Problem" },
-              { id: "ideate", label: "04.Ideate" },
-              { id: "solution", label: "05.Solution" },
-              { id: "design", label: "06.Design" },
-              { id: "reflect", label: "07.Reflect" },
-            ]}
-          />
-
-          <Image
-            src="/projects/greenbuddies-hero.webp"
-            alt="GreenBuddies"
-            width={943}
-            height={847}
-            className="mt-4 w-full rounded-[14px]"
-          />
-
-          <div
-            className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-3"
-            style={{ fontFamily: "var(--font-inconsolata)", color: "#000000" }}
-          >
-            <div>
-              <p className="text-[14px] font-bold">Discipline</p>
-              <p className="mt-1 text-[14px]">UX Research &amp; UI Design</p>
-            </div>
-            <div>
-              <p className="text-[14px] font-bold">Platform</p>
-              <p className="mt-1 text-[14px]">Mobile</p>
-            </div>
-            <div>
-              <p className="text-[14px] font-bold">Timeline</p>
-              <p className="mt-1 text-[14px]">
-                Flow UW/UX Designathon, July 2025 · one day, 9 to 5
-              </p>
-            </div>
+          <div className="lg:hidden">
+            <CaseStudyNav items={sections} font="var(--font-gb-sans)" />
           </div>
 
-          <div
-            className="mt-10 grid grid-cols-1 gap-x-12 gap-y-6 pt-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
-            style={{ borderTop: "1px solid var(--cs-line)" }}
-          >
-            <div>
-              <p
-                className="text-[12px] font-bold uppercase tracking-[0.14em]"
-                style={{
-                  fontFamily: "var(--font-inconsolata)",
-                  color: "var(--cs-accent)",
-                }}
-              >
-                The Team
-              </p>
-              <ul
-                className="mt-3 space-y-1 text-[15px]"
-                style={{
-                  fontFamily: "var(--font-inconsolata)",
-                  color: "#000000",
-                }}
-              >
-                <li>Sumayyah Khalid</li>
-                <li>Afeefa Malik</li>
-                <li>Razan Mohamed</li>
-                <li>Mona Eletr</li>
-              </ul>
+          {/* Overview */}
+          <section id="overview" className="scroll-mt-20 pt-6">
+            <div
+              className="relative overflow-hidden rounded-[16px]"
+              style={{
+                border: "1px solid var(--cs-line)",
+                aspectRatio: "1920 / 786",
+              }}
+            >
+              <Image
+                src="/projects/gb/cover.webp"
+                alt="GreenBuddies screens"
+                fill
+                priority
+                sizes="(max-width: 780px) 100vw, 780px"
+                className="object-cover"
+              />
             </div>
 
-            <div>
-              <p
-                className="text-[12px] font-bold uppercase tracking-[0.14em]"
-                style={{
-                  fontFamily: "var(--font-inconsolata)",
-                  color: "var(--cs-accent)",
-                }}
-              >
-                My Role
-              </p>
-              <p
-                className="mt-3 text-[16px] leading-[1.7]"
-                style={{
-                  fontFamily: "var(--font-open-sans)",
-                  color: "#000000",
-                }}
-              >
-                A team of four, one day start to finish. I designed the{" "}
-                <strong>prototype screens</strong>, helped with the research,
-                and presented the onboarding and Explorer Kit sections to the
-                judges.
-              </p>
-            </div>
-          </div>
+            <h1
+              className="mt-8 text-[44px] leading-[0.95] md:text-[56px]"
+              style={{ fontFamily: hand, color: leaf }}
+            >
+              GreenBuddies
+            </h1>
+            <p
+              className="mt-2 text-[22px] leading-[1.25] md:text-[26px]"
+              style={{ fontFamily: hand, color: ink }}
+            >
+              A scavenger hunt that gets kids learning outside.
+            </p>
 
-          <Section id="context">
+            <dl
+              className="mt-8 grid grid-cols-2 gap-x-10 gap-y-6 text-left sm:grid-cols-4"
+              style={{ fontFamily: sans, color: ink }}
+            >
+              <Meta label="My role">Prototype screens, research, pitch</Meta>
+              <Meta label="Team">Afeefa Malik, Razan Mohamed, Mona Eletr</Meta>
+              <Meta label="Timeline">One day, July 2025</Meta>
+              <Meta label="Event">Flow UW/UX Designathon</Meta>
+            </dl>
+
+            {/* The problem, as a note off our whiteboard */}
+            <div className="mt-10">
+              <div
+                className="px-6 pb-6 pt-5 shadow-sm"
+                style={{ background: "#FFD6DC", transform: "rotate(-0.4deg)" }}
+              >
+                <p
+                  className="text-[26px] leading-none"
+                  style={{ fontFamily: hand, color: ink }}
+                >
+                  The problem
+                </p>
+                <p
+                  className="mt-3 text-[15px] leading-[1.6]"
+                  style={{ fontFamily: sans, color: ink }}
+                >
+                  Most kids in Canada barely play outside, and school asks them
+                  to learn sitting still, mostly by reading. A lot of kids get
+                  left out of that.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <Section id="problem" ruled>
             <SectionHeader
-              label="01.Context"
-              title="The prompt was about barriers in education. We went outside."
-              intro="A one-day designathon on connection-centred design, and a question broad enough to go almost anywhere."
+              title="Who gets left out"
+              intro="The brief asked us to remove barriers to learning for kids. We started with who a normal lesson doesn't work for."
             />
 
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <Kid name="Zara" age="9" initial="Z" color="#FFD6DC">
+                Zones out in long lessons. She learns by doing.
+              </Kid>
+              <Kid name="Linh" age="10" initial="L" color="#FFE993">
+                Just moved from Vietnam. Reading-heavy work loses her.
+              </Kid>
+              <Kid name="Ayaan" age="8" initial="A" color="#DDEDB5">
+                Autistic. A loud, crowded classroom is too much.
+              </Kid>
+            </div>
             <Body>
-              The brief asked how we might design exciting and inclusive
-              learning experiences that reduce barriers for children in
-              education. The theme was connection: solutions that help people
-              build real relationships and share experiences rather than just
-              consume something alone.
-            </Body>
-
-            <Body>
-              We had until 10:30 to lock an idea, slides due by 3:30, and
-              presentations after that. Eight hours total.
+              Three different kids, and the same lesson leaves all of them out:
+              a desk, a textbook and a noisy room.
             </Body>
           </Section>
 
-          <Section id="research">
+          <Section id="research" ruled>
             <SectionHeader
-              label="02.Research"
-              title="Canadian kids are barely going outside"
-              intro="We looked for the barrier with the most evidence behind it, and outdoor play turned out to be badly under-measured in the classroom conversation."
+              title="Research"
+              intro="We looked for the barrier with the most evidence behind it. Outdoor play stood out."
             />
 
             <StatRow
               stats={[
                 {
                   value: "37%",
-                  label:
-                    "of school-aged Canadian children play outside every day",
+                  label: "of Canadian kids play outside every day",
                 },
                 {
                   value: "33%",
-                  label:
-                    "meet the recommended 60 to 120 minutes of daily physical activity",
+                  label: "get the 60 to 120 minutes of activity they need",
                 },
                 {
                   value: "15 min",
-                  label:
-                    "average daily outdoor play for students in grades 6 through 10",
+                  label: "of outdoor play a day for kids in grades 6 to 10",
                 },
               ]}
             />
+            <Source>Source: Physical and Health Education Canada</Source>
 
-            <p
-              className="mt-4 text-[13px]"
-              style={{
-                fontFamily: "var(--font-inconsolata)",
-                color: "#000000",
-              }}
-            >
-              Source: Physical and Health Education Canada
-            </p>
-
-            <Body>
-              The health research attached real consequences to that number:
-              higher rates of obesity and type 2 diabetes, lower bone mineral
-              density, and a documented rise in childhood anxiety and depression
-              linked to spending life on a screen instead of in a
-              three-dimensional world.
-            </Body>
-
-            <Insight>
-              The barrier wasn&apos;t that kids can&apos;t learn. It&apos;s that
-              the classroom asks them to learn sitting still, indoors, mostly
-              through reading, and a lot of children are shut out by at least
-              one of those three conditions.
+            <Insight tight>
+              All three of our kids would do better outside, moving around, with
+              pictures instead of paragraphs.
             </Insight>
           </Section>
 
-          <Section id="problem">
+          <Section id="define" ruled>
             <SectionHeader
-              label="03.Problem"
-              title="Three kinds of kid, one shared exclusion"
-              intro="We wrote four personas. Three of them were locked out of the same lesson for completely different reasons."
+              title="Defining the problem"
+              intro="We went with outdoor play and wrote our How Might We."
             />
 
+            <div
+              className="mt-8 rounded-[20px] p-6 md:p-7"
+              style={{ background: cream, border: "1px solid var(--cs-line)" }}
+            >
+              <Pill bg="#FFE993">How might we</Pill>
+              <p
+                className="mt-3 text-[22px] leading-[1.3] md:text-[24px]"
+                style={{ fontFamily: hand, color: ink }}
+              >
+                help kids connect with nature and each other through play, while
+                keeping it safe and easy for every kid to use?
+              </p>
+            </div>
+
+            <SubHead>Mentor feedback</SubHead>
             <Body>
-              Zara is nine, creative, and zones out during long classes. Linh is
-              ten and recently arrived from Vietnam, so reading-heavy material
-              leaves her behind before the lesson starts. Ayaan is eight and
-              autistic, and a loud crowded classroom overwhelms him before he
-              can focus on anything.
+              Halfway through the day, our mentor asked what happens to a
+              kid&apos;s location. An outdoor app for 8 year olds that tracks
+              where they are is a real risk, so we cut it.
             </Body>
-
-            <Body>
-              Different kids, same result. A desk-based, text-heavy, indoor
-              lesson excludes all three. That framing is what pushed us outside
-              rather than toward a better worksheet.
-            </Body>
-
-            <ScreenGrid
-              columns={3}
-              screens={[
-                {
-                  src: "/projects/gb-home.svg",
-                  caption:
-                    "Icon-only tab bar so the app is navigable without reading",
-                },
-                {
-                  src: "/projects/gb-explorer-kit.svg",
-                  caption:
-                    "The Explorer Kit, including a voice memo for kids who'd rather talk than type",
-                },
-                {
-                  src: "/projects/gb-checklist.svg",
-                  caption:
-                    "Prompts stay short and visual: a yellow flower, a flower with four petals",
-                },
-              ]}
-            />
-
-            <Callout label="HOW MIGHT WE">
-              How might we help children build meaningful connections with
-              nature and each other through playful, inclusive exploration,
-              while keeping the experience safe and accessible for all of them?
-            </Callout>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Choice tag="Cut" tagBg="#FFD6DC" title="GPS tracking" muted>
+                Quest zones, and a map of where the class is.
+              </Choice>
+              <Choice tag="Kept" tagBg="#DDEDB5" title="Image recognition">
+                The photo proves the find. No location needed.
+              </Choice>
+            </div>
           </Section>
 
-          <Section id="ideate">
+          <Section id="ideate" ruled>
             <SectionHeader
-              label="04.Ideation"
-              title="Six ideas that were all another screen"
-              intro="Everything we put on the board kept kids indoors looking at a device. The one we picked was the only one that didn't."
+              title="Ideation"
+              intro="Every idea on our board was another screen to stare at. Then someone wrote down that kids don't go outside."
             />
 
-            <Body>
-              The board filled up with screens. A quiz app. An engaging learning
-              platform. A game-based lesson tool. Something for
-              overstimulation, something for classroom anxiety, a Minecraft
-              world that prompts kids to build things. Six ideas, all of them
-              another reason to look at a tablet.
-            </Body>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[
+                ["a quiz app", -1.2],
+                ["a learning platform", 0.8],
+                ["a game-based lesson tool", -0.5],
+                ["something for overstimulation", 1],
+                ["something for classroom anxiety", -0.8],
+                ["a Minecraft world that prompts building", 0.6],
+              ].map(([idea, tilt]) => (
+                <Note key={idea} color="#EFEFE6" tilt={tilt as number} muted>
+                  {idea}
+                </Note>
+              ))}
+            </div>
+            <div className="mt-4 flex justify-center">
+              <Note color="#FFE993" tilt={-1.5} big>
+                kids don&apos;t go outside
+              </Note>
+            </div>
 
-            <Body>
-              Then someone wrote down &quot;kids don&apos;t go outside,&quot;
-              which was the only line on the board that pointed away from the
-              screen. Given a brief about real connection, we took it.
-            </Body>
+            {/* What we made, once we had the idea */}
+            <div className="mt-10 sm:ml-auto sm:max-w-[60%]">
+              <div
+                className="px-6 pb-6 pt-5 shadow-sm"
+                style={{ background: "#DDEDB5", transform: "rotate(0.8deg)" }}
+              >
+                <p
+                  className="text-[26px] leading-none"
+                  style={{ fontFamily: hand, color: ink }}
+                >
+                  What we made
+                </p>
+                <p
+                  className="mt-3 text-[15px] leading-[1.6]"
+                  style={{ fontFamily: sans, color: ink }}
+                >
+                  A scavenger hunt where kids{" "}
+                  <span style={{ color: find, fontWeight: 700 }}>find</span>{" "}
+                  something in nature,{" "}
+                  <span style={{ color: snap, fontWeight: 700 }}>snap</span> a
+                  photo of it, and{" "}
+                  <span style={{ color: learn, fontWeight: 700 }}>learn</span>{" "}
+                  what it is right there.
+                </p>
+              </div>
+            </div>
 
-            <Body>
-              The mechanic came together fast once we had that. A teacher sets a
-              challenge for the day and can split the class into groups. A group
-              finds something that matches, photographs it, and submits it
-              through the app. They earn XP and badges for what they find. Every
-              piece of that was on the whiteboard before 10:30, and the rest of
-              the day was working out what it would take to make it safe.
-            </Body>
+            <SubHead>What we looked at</SubHead>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+              {(
+                [
+                  [
+                    "inspo-plant-nanny",
+                    620,
+                    1100,
+                    "plants as cute characters you collect",
+                    "#FFD6DC",
+                  ],
+                  [
+                    "inspo-camp",
+                    952,
+                    1100,
+                    "outdoor colours that still feel calm",
+                    "#DDEDB5",
+                  ],
+                  [
+                    "inspo-claw",
+                    826,
+                    1100,
+                    "a little reveal every time you find something",
+                    "#C7E6E9",
+                  ],
+                ] as const
+              ).map(([src, w, h, note, color]) => (
+                <div key={src} style={{ flex: `${w / h} 1 0` }}>
+                  <Image
+                    src={`/projects/gb/${src}.webp`}
+                    alt=""
+                    width={w}
+                    height={h}
+                    sizes="260px"
+                    className="w-full rounded-[10px]"
+                  />
+                  <Note color={color} tilt={-0.8} small>
+                    {note}
+                  </Note>
+                </div>
+              ))}
+            </div>
+
+            <SubHead>Brand</SubHead>
+            <figure className="mt-4">
+              <Image
+                src="/projects/gb/brand.webp"
+                alt="GreenBuddies brand guide"
+                width={1590}
+                height={1250}
+                sizes="(max-width: 780px) 100vw, 780px"
+                className="mx-auto h-auto rounded-[12px]"
+                style={{
+                  border: "1px solid var(--cs-line)",
+                  width: "min(100%, calc((88vh - 200px) * 1590 / 1250))",
+                }}
+              />
+              <figcaption
+                className="mt-3 text-[13px] leading-[1.5]"
+                style={{ fontFamily: sans, color: "rgba(34,48,26,0.6)" }}
+              >
+                Patrick Hand so it feels hand drawn. Greens, sky blue and
+                sunflower yellow from a day outside.
+              </figcaption>
+            </figure>
           </Section>
 
-          <Section id="solution">
+          <Section id="design" ruled>
             <SectionHeader
-              label="05.Solution"
-              title="A scavenger hunt that teaches while you play it"
-              intro="GreenBuddies turns outdoor time into a photo quest. Kids find things in nature, photograph them, and every accepted find becomes a learning card."
+              title="The app"
+              intro="Everything in GreenBuddies comes back to one loop."
             />
 
-            <Feature
-              label="THE DAILY CHECKLIST"
-              text="Teachers set a theme, and the app generates prompts like “a yellow flower” or “a flower with four petals.” The task is specific enough to start without help and open enough to find a dozen ways to solve."
-              pill="Teacher-led"
-            />
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {(
+                [
+                  ["Find", "Today's checklist", find],
+                  ["Snap", "Take a photo", snap],
+                  ["Learn", "Open the learning card", learn],
+                ] as const
+              ).map(([name, line, color]) => (
+                <div
+                  key={name}
+                  className="rounded-[16px] p-5"
+                  style={{ background: color, color: cream }}
+                >
+                  <p
+                    className="text-[28px] leading-none"
+                    style={{ fontFamily: hand }}
+                  >
+                    {name}
+                  </p>
+                  <p
+                    className="mt-2 text-[14px] opacity-90"
+                    style={{ fontFamily: sans }}
+                  >
+                    {line}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-            <Feature
-              label="SNAP TO COLLECT"
-              text="Spot something on the list, tap the camera, take the photo. Image recognition confirms the find, checks it off, and adds a point."
-              pill="Gameplay"
-            />
+            <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4">
+              {(
+                [
+                  [
+                    "screen-home",
+                    "Today's quest",
+                    "The teacher picks a topic. Home shows how far you've got.",
+                  ],
+                  [
+                    "screen-checklist",
+                    "Find",
+                    "Short prompts. Tap the speaker to hear them.",
+                  ],
+                  [
+                    "screen-camera",
+                    "Snap",
+                    "The app checks it's the right thing.",
+                  ],
+                  [
+                    "screen-learning-card",
+                    "Learn",
+                    "What it is, a fun fact, and leave it be.",
+                  ],
+                  [
+                    "screen-plantdex",
+                    "PlantDex",
+                    "Every find gets saved. 4 of 50 found.",
+                  ],
+                  [
+                    "screen-feed",
+                    "Class feed",
+                    "Only your classroom can see it.",
+                  ],
+                  [
+                    "screen-kit",
+                    "Explorer Kit",
+                    "A ruler, a journal and a safety card.",
+                  ],
+                  [
+                    "screen-voice",
+                    "Voice memos",
+                    "Say what you noticed instead of typing.",
+                  ],
+                ] as const
+              ).map(([src, title, line]) => (
+                <figure key={src}>
+                  <div
+                    className="mx-auto rounded-[26px] p-[6px]"
+                    style={{
+                      background: "#1F2A16",
+                      maxWidth: "calc((88vh - 230px) * 390 / 844)",
+                    }}
+                  >
+                    <div className="relative aspect-[390/844] overflow-hidden rounded-[20px]">
+                      <Image
+                        src={`/projects/gb/${src}.webp`}
+                        alt={title}
+                        fill
+                        sizes="200px"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                  <figcaption className="mt-3 text-center">
+                    <span
+                      className="block text-[20px] leading-none"
+                      style={{ fontFamily: hand, color: ink }}
+                    >
+                      {title}
+                    </span>
+                    <span
+                      className="mt-1 block text-[13px] leading-[1.45]"
+                      style={{ fontFamily: sans, color: "rgba(34,48,26,0.65)" }}
+                    >
+                      {line}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
 
-            <Feature
-              label="THE LEARNING CARD"
-              text="An accepted photo opens a card: what the plant is, its role in the ecosystem, and a note on admiring it without disturbing it. The lesson arrives after the discovery, not before."
-              pill="Learning"
-            />
-
-            <Feature
-              label="MY PLANTDEX AND THE EXPLORER KIT"
-              text="Finds are saved to a personal collection kids can add drawings and voice notes to. The Explorer Kit is a digital backpack with a plant ruler, a voice recorder, and a safety card."
-              pill="Collection"
-            />
-
-            <Feature
-              label="THE CLASSROOM FEED"
-              text="Kids can share a find to their class feed and see what everyone else found. The connection piece: same walk, forty different discoveries."
-              pill="Social"
-            />
-
-            <ScreenGrid
-              columns={3}
-              screens={[
-                {
-                  src: "/projects/gb-camera.webp",
-                  caption: "Spot something on the list, tap the camera",
-                },
-                {
-                  src: "/projects/gb-learning-card.webp",
-                  caption:
-                    "Recognition confirms the find, then the learning card opens",
-                },
-                {
-                  src: "/projects/gb-feed.webp",
-                  caption:
-                    "Share to the classroom feed, scoped to one class only",
-                },
-              ]}
-            />
-          </Section>
-
-          <Section id="design">
-            <SectionHeader
-              label="06.Design Decisions"
-              title="Designing for children changes what you're allowed to build"
-              intro="A mentor session halfway through forced us to treat safety as a design constraint rather than a feature we'd add later."
-            />
-
+            <SubHead>Key decisions</SubHead>
             <DecisionGrid
               items={[
                 {
-                  title: "We cut GPS tracking entirely",
-                  text: "A mentor pushed us on safety and it landed hard. An outdoor app for eight-year-olds that logs where they are is a liability, not a feature, no matter how useful the map would be. We cut location data completely: never stored, never shared. The cost is real. We gave up geofenced quest zones, any way to verify a child actually went outside, and the teacher's ability to see where their class is.",
+                  title: "No location data",
+                  text: "We gave up quest zones and a class map. Keeping kids safe mattered more.",
                 },
                 {
-                  title: "Image recognition replaced the thing GPS would have done",
-                  text: "Without location we still needed the app to know a find was real, so recognition checks the photo against the checklist. A match gets a point, anything else gets rejected. It started as verification and ended up being the fun part, because kids get an instant answer on whether they found the right thing. It also filters unsafe uploads before they reach a class feed.",
+                  title: "The photo does the checking",
+                  text: "Recognition confirms the find and filters what reaches the feed. A teacher looks over it after.",
                 },
                 {
-                  title: "And a teacher behind the algorithm",
-                  text: "Recognition will miss things. Teachers review submissions, so if the AI doesn't catch it, a person does.",
+                  title: "Icons and voice first",
+                  text: "Linh and Ayaan shouldn't have to read to get around. The tab bar is icons, and prompts can be read aloud.",
                 },
                 {
-                  title: "Icon-first navigation, with a voice recorder",
-                  text: "Linh can't read the interface fast enough and Ayaan shouldn't have to. The tab bar is icons only, prompts lean on photos, and the Explorer Kit includes a voice memo so a kid can record what they found instead of typing it. The learning cards are still text-heavy, which is the honest gap: we solved navigation for non-readers and didn't fully solve content.",
-                },
-                {
-                  title: "The feed is a classroom, not the internet",
-                  text: "Sharing is scoped to one class, so it's the same twenty-five kids who were already on the walk. Public sharing was never on the table once we'd had the safety conversation. It means the social layer only works if a teacher sets it up, which makes the product useless outside school.",
+                  title: "One class only",
+                  text: "Sharing stays inside the classroom. The catch is it only works if a teacher sets it up.",
                 },
               ]}
             />
           </Section>
 
-          <Section id="reflect">
+          <Section id="try" ruled>
             <SectionHeader
-              label="07.Reflection and Next Steps"
-              title="What I'd take further"
-              intro="Eight hours is enough to make a good decision and not enough to find out if it was right."
+              title="Try it yourself"
+              intro="This is our Figma prototype. Tap around and see what you find."
             />
+            {/* The live prototype in a plain frame, like the Failure Museum one */}
+            <div className="mt-6">
+              <PrototypeEmbed
+                space="200px"
+                openHref="https://www.figma.com/proto/rqPCFXp9qIlILAgHZOyypw/GREENBUDDIES?node-id=2010-53&starting-point-node-id=2010%3A53&page-id=0%3A1&scaling=contain&content-scaling=fixed"
+                poster="/projects/gb/proto-frame.webp"
+                alt="GreenBuddies prototype"
+              />
+            </div>
+          </Section>
 
+          <Section id="outcome" ruled>
+            <SectionHeader title="Outcome" />
             <Body>
-              The safety conversation improved the product. That surprised me.
-              Cutting GPS felt like losing a feature and it forced us toward
-              image recognition, which turned out to be more fun than a map
-              would have been. Constraints did the design work.
+              We pitched GreenBuddies at the end of the day. I presented the
+              onboarding and the Explorer Kit.
             </Body>
 
+            <SubHead>What I learned</SubHead>
             <Body>
-              <strong>We designed for three kids and tested with none.</strong>{" "}
-              Zara, Linh and Ayaan came out of research, not interviews. I stand
-              behind the reasoning, but the next version starts with watching
-              actual eight-year-olds try to use it, because children break
-              interfaces in ways adults never predict.
+              Designing for kids made us think about safety from the start. Our
+              mentor&apos;s question about location led us to image recognition,
+              and that became the most fun part of the app.
             </Body>
 
+            <SubHead>If we&apos;d had more time</SubHead>
             <Body>
-              The open question is whether teachers would run it. Every good
-              thing about GreenBuddies depends on a teacher setting a quest,
-              taking a class outside, and reviewing photos afterward. Ms. Rivera
-              was our fourth persona and the one we designed for least.
+              I&apos;d design the teacher side: setting the day&apos;s quest,
+              splitting the class into groups, and looking over the photos kids
+              send in.
             </Body>
           </Section>
+
+          <div className="h-16" />
         </div>
       </DesktopWindow>
+
+      <div
+        className={`${gbSans.variable} fixed z-20 hidden w-[190px] lg:block`}
+        style={{ top: "calc(26px + 4vh)", right: "2%" }}
+      >
+        <DesktopWindow
+          title={
+            <span style={{ fontFamily: sans, fontWeight: 600 }}>Sections</span>
+          }
+          titleSize="sm"
+        >
+          <CaseStudyNav
+            variant="list"
+            font="var(--font-gb-sans)"
+            items={sections}
+          />
+        </DesktopWindow>
+      </div>
     </DesktopChrome>
+  );
+}
+
+function Meta({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <dt className="text-[13px] font-semibold" style={{ color: leaf }}>
+        {label}
+      </dt>
+      <dd className="mt-1 text-[14px] leading-[1.5]">{children}</dd>
+    </div>
+  );
+}
+
+function Source({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      className="mt-4 text-[12px]"
+      style={{ fontFamily: sans, color: "rgba(34,48,26,0.6)" }}
+    >
+      {children}
+    </p>
+  );
+}
+
+function SubHead({ children }: { children: React.ReactNode }) {
+  return (
+    <h3
+      className="mt-12 text-[24px] leading-[1.2]"
+      style={{ fontFamily: hand, color: "var(--cs-ink, #22301A)" }}
+    >
+      {children}
+    </h3>
+  );
+}
+
+/* Small rounded tag, like the "New find" and "+20 XP" pills in the app. */
+function Pill({ bg, children }: { bg: string; children: React.ReactNode }) {
+  return (
+    <span
+      className="inline-block rounded-full px-3 py-1 text-[12px] font-semibold"
+      style={{ background: bg, fontFamily: sans, color: ink }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/* One of our three kids, styled like a card in the class feed. */
+function Kid({
+  name,
+  age,
+  initial,
+  color,
+  children,
+}: {
+  name: string;
+  age: string;
+  initial: string;
+  color: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className="rounded-[20px] p-5"
+      style={{ background: "#FFFFFF", border: "1px solid var(--cs-line)" }}
+    >
+      <div className="flex items-center gap-3">
+        <span
+          className="flex h-11 w-11 items-center justify-center rounded-full text-[22px]"
+          style={{ background: color, fontFamily: hand, color: ink }}
+        >
+          {initial}
+        </span>
+        <p className="text-[24px] leading-none" style={{ fontFamily: hand }}>
+          {name}
+          <span
+            className="ml-2 text-[13px]"
+            style={{ fontFamily: sans, color: "rgba(34,48,26,0.55)" }}
+          >
+            {age}
+          </span>
+        </p>
+      </div>
+      <p
+        className="mt-4 text-[15px] leading-[1.55]"
+        style={{ fontFamily: sans, color: ink }}
+      >
+        {children}
+      </p>
+    </div>
+  );
+}
+
+/* What we cut and what we kept, styled like the app's learning card. */
+function Choice({
+  tag,
+  tagBg,
+  title,
+  muted = false,
+  children,
+}: {
+  tag: string;
+  tagBg: string;
+  title: string;
+  muted?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className="rounded-[20px] p-6"
+      style={{
+        background: cream,
+        border: "1px solid var(--cs-line)",
+        opacity: muted ? 0.7 : 1,
+      }}
+    >
+      <Pill bg={tagBg}>{tag}</Pill>
+      <p
+        className="mt-3 text-[26px] leading-[1.1]"
+        style={{
+          fontFamily: hand,
+          color: ink,
+          textDecoration: muted ? "line-through" : "none",
+          textDecorationColor: "rgba(34,48,26,0.4)",
+        }}
+      >
+        {title}
+      </p>
+      <p
+        className="mt-2 text-[15px] leading-[1.6]"
+        style={{ fontFamily: sans, color: ink }}
+      >
+        {children}
+      </p>
+    </div>
+  );
+}
+
+/* Sticky notes, like the ones on our whiteboard. */
+function Note({
+  children,
+  color,
+  tilt = 0,
+  small = false,
+  big = false,
+  muted = false,
+}: {
+  children: React.ReactNode;
+  color: string;
+  tilt?: number;
+  small?: boolean;
+  big?: boolean;
+  muted?: boolean;
+}) {
+  return (
+    <p
+      className={`${small ? "mt-3 px-3 py-2 text-[13px]" : big ? "px-8 py-5 text-[26px]" : "px-4 py-3 text-[18px]"} leading-[1.3] shadow-sm`}
+      style={{
+        background: color,
+        transform: `rotate(${tilt}deg)`,
+        fontFamily: small ? sans : hand,
+        color: muted ? "rgba(34,48,26,0.55)" : "#000000",
+      }}
+    >
+      {children}
+    </p>
   );
 }

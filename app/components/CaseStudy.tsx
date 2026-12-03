@@ -628,28 +628,39 @@ export function PrototypeEmbed({
     openHref,
     poster,
     alt = "",
+    width = 1440,
+    height = 1024,
+    space = "150px",
+    phone = false,
 }: {
-    src: string
+    /* Not needed any more, the embed is built from openHref. Kept so older pages still work. */
+    src?: string
     openHref: string
     poster: string
     alt?: string
+    /* Size of the Figma frame, so the box is the same shape as the screen. */
+    width?: number
+    height?: number
+    /* How much of the window height to leave free around the prototype. */
+    space?: string
+    /* Draws a simple phone bezel around mobile prototypes. */
+    phone?: boolean
 }) {
     const [live, setLive] = useState(false)
     const [hovering, setHovering] = useState(false)
     const [pos, setPos] = useState({ x: 0, y: 0 })
 
-    // Hide Figma's footer and device frame, and fit the whole screen in the box
+    // Figma's older embed style is the one that actually hides its buttons (hide-ui=1),
+    // so the embed is built from the normal prototype link
     const embedSrc = (() => {
         try {
-            const u = new URL(src)
-            u.searchParams.set("footer", "false")
-            u.searchParams.set("device-frame", "false")
-            u.searchParams.set("viewport-controls", "false")
+            const u = new URL(openHref)
             u.searchParams.set("scaling", "contain")
-            u.searchParams.delete("hide-ui")
-            return u.toString()
+            u.searchParams.set("content-scaling", "fixed")
+            u.searchParams.set("hide-ui", "1")
+            return `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(u.toString())}`
         } catch {
-            return src
+            return src ?? openHref
         }
     })()
 
@@ -657,74 +668,95 @@ export function PrototypeEmbed({
         <div className="mt-4">
             <div
                 className="mx-auto"
-                style={{ maxWidth: "min(100%, calc((100vh - 150px) * 1440 / 1024))" }}
+                style={{
+                    maxWidth: `min(100%, calc((100vh - ${space}) * ${width} / ${height}))`,
+                }}
             >
-                <div
-                    className="relative aspect-[1440/1024] w-full overflow-hidden rounded-[14px] bg-white"
-                    style={{ border: "1px solid var(--cs-line)" }}
-                >
-                    {live ? (
-                        <iframe
-                            src={embedSrc}
-                            title={alt || "Live prototype"}
-                            allowFullScreen
-                            className="absolute inset-0 h-full w-full"
-                            style={{ border: 0 }}
-                        />
-                    ) : (
-                        <button
-                            type="button"
-                            onClick={() => {
-                                // On phones the embed is too small to use, so open it full screen instead
-                                if (window.innerWidth < 640) {
-                                    window.open(openHref, "_blank", "noopener")
-                                } else {
-                                    setLive(true)
-                                }
+                <div data-proto className="relative">
+                    <div
+                        className={
+                            phone
+                                ? "rounded-[40px] p-[9px] shadow-[0_18px_40px_rgba(31,42,22,0.25)]"
+                                : ""
+                        }
+                        style={phone ? { background: "#1F2A16" } : undefined}
+                    >
+                        <div
+                            className={`relative w-full overflow-hidden bg-white ${phone ? "rounded-[31px]" : "rounded-[24px]"}`}
+                            style={{
+                                aspectRatio: `${width} / ${height}`,
+                                border: phone ? undefined : "1px solid var(--cs-line)",
+                                // Makes Safari clip the Figma embed to the rounded corners too
+                                isolation: "isolate",
+                                WebkitMaskImage: "-webkit-radial-gradient(white, black)",
                             }}
-                            onMouseEnter={() => setHovering(true)}
-                            onMouseLeave={() => setHovering(false)}
-                            onMouseMove={(e) => {
-                                const r = e.currentTarget.getBoundingClientRect()
-                                setPos({ x: e.clientX - r.left, y: e.clientY - r.top })
-                            }}
-                            className="absolute inset-0 block h-full w-full cursor-none transition-transform duration-300 ease-out hover:scale-[1.01] active:scale-[0.99]"
-                            style={{ cursor: "none" }}
-                            aria-label="Click to try the live prototype"
                         >
-                            <Image
-                                src={poster}
-                                alt={alt}
-                                fill
-                                priority
-                                sizes="(max-width: 780px) 100vw, 780px"
-                                className="object-cover"
-                            />
-
-                            {hovering && (
-                                <span
-                                    className="pointer-events-none absolute z-50 whitespace-nowrap"
-                                    style={{
-                                        left: pos.x + 14,
-                                        top: pos.y + 14,
-                                        background: "#B9CBA4",
-                                        border: "1px solid #000000",
-                                        borderRadius: 999,
-                                        padding: "6px 16px",
-                                        fontFamily: "var(--font-inconsolata)",
-                                        fontWeight: 700,
-                                        fontSize: 12,
-                                        color: "#000000",
+                            {live ? (
+                                <iframe
+                                    src={embedSrc}
+                                    title={alt || "Live prototype"}
+                                    allowFullScreen
+                                    className="absolute inset-0 h-full w-full"
+                                    style={{ border: 0 }}
+                                />
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        // On phones the embed is too small to use, so open it full screen instead
+                                        if (window.innerWidth < 640) {
+                                            window.open(openHref, "_blank", "noopener")
+                                        } else {
+                                            setLive(true)
+                                        }
                                     }}
+                                    onMouseEnter={() => setHovering(true)}
+                                    onMouseLeave={() => setHovering(false)}
+                                    onMouseMove={(e) => {
+                                        // Measured from the outer wrapper so the pill isn't cut off by the rounded frame
+                                        const box = e.currentTarget.closest("[data-proto]")
+                                        if (!box) return
+                                        const r = box.getBoundingClientRect()
+                                        setPos({ x: e.clientX - r.left, y: e.clientY - r.top })
+                                    }}
+                                    className="absolute inset-0 block h-full w-full cursor-none transition-transform duration-300 ease-out hover:scale-[1.01] active:scale-[0.99]"
+                                    style={{ cursor: "none" }}
+                                    aria-label="Click to try the live prototype"
                                 >
-                                    Click to try the live prototype
-                                </span>
+                                    <Image
+                                        src={poster}
+                                        alt={alt}
+                                        fill
+                                        priority
+                                        sizes="(max-width: 780px) 100vw, 780px"
+                                        className="object-cover"
+                                    />
+                                </button>
                             )}
-                        </button>
+                        </div>
+                    </div>
+                    {hovering && !live && (
+                        <span
+                            className="pointer-events-none absolute z-50 whitespace-nowrap"
+                            style={{
+                                left: pos.x + 14,
+                                top: pos.y + 14,
+                                background: "#B9CBA4",
+                                border: "1px solid #000000",
+                                borderRadius: 999,
+                                padding: "6px 16px",
+                                fontFamily: "var(--font-inconsolata)",
+                                fontWeight: 700,
+                                fontSize: 12,
+                                color: "#000000",
+                            }}
+                        >
+                            Click to try the live prototype
+                        </span>
                     )}
                 </div>
                 <div
-                    className="mt-2 flex justify-end text-[12px]"
+                    className={`mt-2 flex text-[12px] ${phone ? "justify-center" : "justify-end"}`}
                     style={{ fontFamily: mono, color: "var(--cs-ink-soft, rgba(0,0,0,0.6))" }}
                 >
                     <a
@@ -738,5 +770,84 @@ export function PrototypeEmbed({
                 </div>
             </div>
         </div>
+    )
+}
+
+/* Phone screens with tabs. Same idea as ScreenToggle, for mobile apps.
+   The phone is sized from the window height so it always fits on screen. */
+export function PhoneTour({
+    screens,
+}: {
+    screens: { label: string; title: string; text: string; src: string }[]
+}) {
+    const [i, setI] = useState(0)
+    const s = screens[i]
+
+    return (
+        <Reveal>
+            <div className="mt-10">
+                <div className="flex flex-wrap gap-2" role="tablist">
+                    {screens.map((x, k) => (
+                        <button
+                            key={x.label}
+                            type="button"
+                            role="tab"
+                            aria-selected={k === i}
+                            onClick={() => setI(k)}
+                            className="rounded-[18px] px-3 py-1 text-[12px] font-bold transition-colors"
+                            style={{
+                                fontFamily: mono,
+                                background: k === i ? "var(--cs-accent)" : "var(--cs-pill)",
+                                color: k === i ? "#FFFFFF" : "var(--cs-ink-soft, rgba(0,0,0,0.65))",
+                            }}
+                        >
+                            {x.label}
+                        </button>
+                    ))}
+                </div>
+
+                <div className="mt-8 grid grid-cols-1 items-center gap-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-12">
+                    <div
+                        className="mx-auto rounded-[36px] p-[8px]"
+                        style={{
+                            width: "min(260px, calc((88vh - 300px) * 390 / 844))",
+                            minWidth: 180,
+                            background: "#0F160A",
+                        }}
+                    >
+                        <div className="relative aspect-[390/844] overflow-hidden rounded-[28px] bg-white">
+                            {screens.map((x, k) => (
+                                <Image
+                                    key={x.src}
+                                    src={x.src}
+                                    alt={x.title}
+                                    fill
+                                    sizes="260px"
+                                    className={`object-cover transition-opacity duration-300 ${k === i ? "opacity-100" : "opacity-0"}`}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            className="cs-h3 text-[24px] leading-[1.2]"
+                            style={{
+                                fontFamily: heading,
+                                fontWeight: headingWeight,
+                                color: "var(--cs-ink, #000000)",
+                            }}
+                        >
+                            {s.title}
+                        </h3>
+                        <p
+                            className="mt-2 max-w-[40ch] text-[16px] leading-[1.7]"
+                            style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
+                        >
+                            {s.text}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </Reveal>
     )
 }

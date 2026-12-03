@@ -624,7 +624,7 @@ export function PrototypeEmbed({
     return (
         <div
             className="mx-auto mt-4"
-            style={{ maxWidth: "min(100%, calc((88vh - 175px) * 1440 / 1024))" }}
+            style={{ maxWidth: "min(100%, calc((88vh - 260px) * 1440 / 1024))" }}
         >
             <div
                 className="relative aspect-[1440/1024] w-full overflow-hidden rounded-[14px] bg-white"

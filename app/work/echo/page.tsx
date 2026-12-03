@@ -253,17 +253,17 @@ export default function EchoPage() {
               columns={3}
               screens={[
                 {
-                  src: "/projects/echo-route.svg",
+                  src: "/projects/echo-route.webp",
                   caption:
                     "Transport options and the route home, added after the mentor session",
                 },
                 {
-                  src: "/projects/echo-meetup.svg",
+                  src: "/projects/echo-meetup.webp",
                   caption:
                     "Meetup spots near the venue, with distance and what each place is good for",
                 },
                 {
-                  src: "/projects/echo-gallery.svg",
+                  src: "/projects/echo-gallery.webp",
                   caption:
                     "The Echo Gallery, where the night keeps going after you leave",
                 },
@@ -318,14 +318,14 @@ export default function EchoPage() {
             <ScreenMarquee
               speed={60}
               screens={[
-                { src: "/projects/echo-onboard-1.svg" },
-                { src: "/projects/echo-onboard-2.svg" },
-                { src: "/projects/echo-aura-gen.svg" },
-                { src: "/projects/echo-aura-tags.svg" },
-                { src: "/projects/echo-events.svg" },
-                { src: "/projects/echo-match.svg" },
-                { src: "/projects/echo-breakdown.svg" },
-                { src: "/projects/echo-gallery.svg" },
+                { src: "/projects/echo-onboard-1.webp" },
+                { src: "/projects/echo-onboard-2.webp" },
+                { src: "/projects/echo-aura-gen.webp" },
+                { src: "/projects/echo-aura-tags.webp" },
+                { src: "/projects/echo-events.webp" },
+                { src: "/projects/echo-match.webp" },
+                { src: "/projects/echo-breakdown.webp" },
+                { src: "/projects/echo-gallery.webp" },
               ]}
             />
           </Section>

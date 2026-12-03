@@ -13,12 +13,12 @@ type Props = {
 export default function GhibliTv({
     title = "Ghibli Tv",
     channels = [
-        "/tv/channel-1.gif",
-        "/tv/channel-2.gif",
-        "/tv/channel-3.gif",
-        "/tv/channel-4.gif",
-        "/tv/channel-5.gif",
-        "/tv/channel-6.gif",
+        "/tv/channel-1.webp",
+        "/tv/channel-2.webp",
+        "/tv/channel-3.webp",
+        "/tv/channel-4.webp",
+        "/tv/channel-5.webp",
+        "/tv/channel-6.webp",
     ],
 }: Props) {
     const [index, setIndex] = useState(0)

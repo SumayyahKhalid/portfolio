@@ -328,16 +328,16 @@ export default function GreenBuddiesPage() {
               columns={3}
               screens={[
                 {
-                  src: "/projects/gb-camera.svg",
+                  src: "/projects/gb-camera.webp",
                   caption: "Spot something on the list, tap the camera",
                 },
                 {
-                  src: "/projects/gb-learning-card.svg",
+                  src: "/projects/gb-learning-card.webp",
                   caption:
                     "Recognition confirms the find, then the learning card opens",
                 },
                 {
-                  src: "/projects/gb-feed.svg",
+                  src: "/projects/gb-feed.webp",
                   caption:
                     "Share to the classroom feed, scoped to one class only",
                 },

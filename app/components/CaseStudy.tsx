@@ -82,7 +82,11 @@ export function SectionHeader({
             )}
             <h2
                 className="cs-h2 text-[28px] leading-[1.2] md:text-[34px]"
-                style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
+                style={{
+                    fontFamily: heading,
+                    fontWeight: headingWeight,
+                    color: "var(--cs-ink, #000000)",
+                }}
             >
                 {title}
             </h2>
@@ -123,7 +127,11 @@ export function Insight({
             <div className={tight ? "mt-10" : "my-16"}>
                 <p
                     className="cs-insight text-[26px] leading-[1.35] md:text-[32px]"
-                    style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
+                    style={{
+                        fontFamily: heading,
+                        fontWeight: headingWeight,
+                        color: "var(--cs-ink, #000000)",
+                    }}
                 >
                     {children}
                 </p>
@@ -142,10 +150,7 @@ export function Callout({
 }) {
     return (
         <Reveal>
-            <div
-                className="mt-10 py-1 pl-6"
-                style={{ borderLeft: "3px solid var(--cs-accent)" }}
-            >
+            <div className="mt-10 py-1 pl-6" style={{ borderLeft: "3px solid var(--cs-accent)" }}>
                 {label && (
                     <p
                         className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em]"
@@ -201,19 +206,23 @@ export function StatRow({
         <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-3">
             {stats.map((s, i) => (
                 <Reveal key={s.value} delay={i * 0.08}>
-                    <div
-                        className="pt-5"
-                        style={{ borderTop: "2px solid var(--cs-accent)" }}
-                    >
+                    <div className="pt-5" style={{ borderTop: "2px solid var(--cs-accent)" }}>
                         <p
                             className="cs-stat text-[44px] leading-none md:text-[52px]"
-                            style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
+                            style={{
+                                fontFamily: heading,
+                                fontWeight: headingWeight,
+                                color: "var(--cs-ink, #000000)",
+                            }}
                         >
                             {s.value}
                         </p>
                         <p
                             className="mt-4 text-[14px] leading-[1.55]"
-                            style={{ fontFamily: sans, color: "var(--cs-ink-soft, rgba(0,0,0,0.65))" }}
+                            style={{
+                                fontFamily: sans,
+                                color: "var(--cs-ink-soft, rgba(0,0,0,0.65))",
+                            }}
                         >
                             {s.label}
                         </p>
@@ -236,10 +245,7 @@ export function Feature({
 }) {
     return (
         <Reveal>
-            <div
-                className="mt-12"
-                style={{ borderTop: "1px solid var(--cs-line)" }}
-            >
+            <div className="mt-12" style={{ borderTop: "1px solid var(--cs-line)" }}>
                 <div className="flex flex-wrap items-center gap-3 pt-5">
                     <p
                         className="text-[12px] font-bold uppercase tracking-[0.14em]"
@@ -312,11 +318,7 @@ export function ScreenGrid({
     columns?: 2 | 3 | 4
 }) {
     const cols =
-        columns === 2
-            ? "sm:grid-cols-2"
-            : columns === 3
-              ? "sm:grid-cols-3"
-              : "sm:grid-cols-4"
+        columns === 2 ? "sm:grid-cols-2" : columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"
 
     return (
         <div className={`mt-12 grid grid-cols-2 gap-8 sm:gap-10 ${cols}`}>
@@ -332,7 +334,10 @@ export function ScreenGrid({
                     {s.caption && (
                         <p
                             className="mx-auto mt-3 max-w-[220px] text-[12px] leading-[1.4]"
-                            style={{ fontFamily: mono, color: "var(--cs-ink-soft, rgba(0,0,0,0.6))" }}
+                            style={{
+                                fontFamily: mono,
+                                color: "var(--cs-ink-soft, rgba(0,0,0,0.6))",
+                            }}
                         >
                             {s.caption}
                         </p>
@@ -389,11 +394,7 @@ export function ScreenMarquee({
     )
 }
 
-export function DecisionGrid({
-    items,
-}: {
-    items: { title: string; text: string }[]
-}) {
+export function DecisionGrid({ items }: { items: { title: string; text: string }[] }) {
     return (
         <div className="mt-10">
             {items.map((item, i) => (
@@ -404,13 +405,20 @@ export function DecisionGrid({
                     >
                         <h3
                             className="cs-h3 text-[20px] leading-[1.3]"
-                            style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
+                            style={{
+                                fontFamily: heading,
+                                fontWeight: headingWeight,
+                                color: "var(--cs-ink, #000000)",
+                            }}
                         >
                             {item.title}
                         </h3>
                         <p
                             className="text-[15px] leading-[1.7]"
-                            style={{ fontFamily: sans, color: "var(--cs-ink-soft, rgba(0,0,0,0.75))" }}
+                            style={{
+                                fontFamily: sans,
+                                color: "var(--cs-ink-soft, rgba(0,0,0,0.75))",
+                            }}
                         >
                             {item.text}
                         </p>
@@ -531,9 +539,11 @@ export function ScreenToggle({
                                 className="rounded-[18px] px-3 py-1 text-[12px] font-bold transition-colors"
                                 style={{
                                     fontFamily: mono,
-                                    background:
-                                        k === i ? "var(--cs-accent)" : "var(--cs-pill)",
-                                    color: k === i ? "#FFFFFF" : "var(--cs-ink-soft, rgba(0,0,0,0.65))",
+                                    background: k === i ? "var(--cs-accent)" : "var(--cs-pill)",
+                                    color:
+                                        k === i
+                                            ? "#FFFFFF"
+                                            : "var(--cs-ink-soft, rgba(0,0,0,0.65))",
                                 }}
                             >
                                 {x.label}
@@ -555,7 +565,10 @@ export function ScreenToggle({
                                 style={{
                                     fontFamily: mono,
                                     background: view === v ? "#FFFFFF" : "transparent",
-                                    color: view === v ? "#111111" : "var(--cs-ink-soft, rgba(0,0,0,0.55))",
+                                    color:
+                                        view === v
+                                            ? "#111111"
+                                            : "var(--cs-ink-soft, rgba(0,0,0,0.55))",
                                 }}
                             >
                                 {v === "wire" ? "Wireframe" : "Final"}
@@ -588,7 +601,11 @@ export function ScreenToggle({
 
                 <h3
                     className="cs-h3 mt-5 text-[20px] leading-[1.3]"
-                    style={{ fontFamily: heading, fontWeight: headingWeight, color: "var(--cs-ink, #000000)" }}
+                    style={{
+                        fontFamily: heading,
+                        fontWeight: headingWeight,
+                        color: "var(--cs-ink, #000000)",
+                    }}
                 >
                     {s.title}
                 </h3>
@@ -621,79 +638,104 @@ export function PrototypeEmbed({
     const [hovering, setHovering] = useState(false)
     const [pos, setPos] = useState({ x: 0, y: 0 })
 
-    return (
-        <div
-            className="mx-auto mt-4"
-            style={{ maxWidth: "min(100%, calc((88vh - 260px) * 1440 / 1024))" }}
-        >
-            <div
-                className="relative aspect-[1440/1024] w-full overflow-hidden rounded-[14px] bg-white"
-                style={{ border: "1px solid var(--cs-line)" }}
-            >
-                {live ? (
-                    <iframe
-                        src={src}
-                        title={alt || "Live prototype"}
-                        allowFullScreen
-                        className="absolute inset-0 h-full w-full"
-                        style={{ border: 0 }}
-                    />
-                ) : (
-                    <button
-                        type="button"
-                        onClick={() => setLive(true)}
-                        onMouseEnter={() => setHovering(true)}
-                        onMouseLeave={() => setHovering(false)}
-                        onMouseMove={(e) => {
-                            const r = e.currentTarget.getBoundingClientRect()
-                            setPos({ x: e.clientX - r.left, y: e.clientY - r.top })
-                        }}
-                        className="absolute inset-0 block h-full w-full cursor-none transition-transform duration-300 ease-out hover:scale-[1.01] active:scale-[0.99]"
-                        aria-label="Click to try the live prototype"
-                    >
-                        <Image
-                            src={poster}
-                            alt={alt}
-                            fill
-                            priority
-                            sizes="(max-width: 780px) 100vw, 780px"
-                            className="object-cover"
-                        />
+    // Hide Figma's footer and device frame, and fit the whole screen in the box
+    const embedSrc = (() => {
+        try {
+            const u = new URL(src)
+            u.searchParams.set("footer", "false")
+            u.searchParams.set("device-frame", "false")
+            u.searchParams.set("viewport-controls", "false")
+            u.searchParams.set("scaling", "contain")
+            u.searchParams.delete("hide-ui")
+            return u.toString()
+        } catch {
+            return src
+        }
+    })()
 
-                        {hovering && (
-                            <span
-                                className="pointer-events-none absolute z-50 whitespace-nowrap"
-                                style={{
-                                    left: pos.x + 14,
-                                    top: pos.y + 14,
-                                    background: "#B9CBA4",
-                                    border: "1px solid #000000",
-                                    borderRadius: 999,
-                                    padding: "6px 16px",
-                                    fontFamily: mono,
-                                    fontWeight: 700,
-                                    fontSize: 12,
-                                    color: "var(--cs-ink, #000000)",
-                                }}
-                            >
-                                Click to try the live prototype
-                            </span>
-                        )}
-                    </button>
-                )}
-            </div>
+    return (
+        <div className="mt-4">
             <div
-                className="mt-2 flex justify-end text-[12px]"
-                style={{ fontFamily: mono, color: "var(--cs-ink-soft, rgba(0,0,0,0.6))" }}
+                className="mx-auto"
+                style={{ maxWidth: "min(100%, calc((100vh - 150px) * 1440 / 1024))" }}
             >
-                <a
-                    href={openHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline underline-offset-2"
+                <div
+                    className="relative aspect-[1440/1024] w-full overflow-hidden rounded-[14px] bg-white"
+                    style={{ border: "1px solid var(--cs-line)" }}
                 >
-                    Open full screen
-                </a>
+                    {live ? (
+                        <iframe
+                            src={embedSrc}
+                            title={alt || "Live prototype"}
+                            allowFullScreen
+                            className="absolute inset-0 h-full w-full"
+                            style={{ border: 0 }}
+                        />
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                // On phones the embed is too small to use, so open it full screen instead
+                                if (window.innerWidth < 640) {
+                                    window.open(openHref, "_blank", "noopener")
+                                } else {
+                                    setLive(true)
+                                }
+                            }}
+                            onMouseEnter={() => setHovering(true)}
+                            onMouseLeave={() => setHovering(false)}
+                            onMouseMove={(e) => {
+                                const r = e.currentTarget.getBoundingClientRect()
+                                setPos({ x: e.clientX - r.left, y: e.clientY - r.top })
+                            }}
+                            className="absolute inset-0 block h-full w-full cursor-none transition-transform duration-300 ease-out hover:scale-[1.01] active:scale-[0.99]"
+                            style={{ cursor: "none" }}
+                            aria-label="Click to try the live prototype"
+                        >
+                            <Image
+                                src={poster}
+                                alt={alt}
+                                fill
+                                priority
+                                sizes="(max-width: 780px) 100vw, 780px"
+                                className="object-cover"
+                            />
+
+                            {hovering && (
+                                <span
+                                    className="pointer-events-none absolute z-50 whitespace-nowrap"
+                                    style={{
+                                        left: pos.x + 14,
+                                        top: pos.y + 14,
+                                        background: "#B9CBA4",
+                                        border: "1px solid #000000",
+                                        borderRadius: 999,
+                                        padding: "6px 16px",
+                                        fontFamily: "var(--font-inconsolata)",
+                                        fontWeight: 700,
+                                        fontSize: 12,
+                                        color: "#000000",
+                                    }}
+                                >
+                                    Click to try the live prototype
+                                </span>
+                            )}
+                        </button>
+                    )}
+                </div>
+                <div
+                    className="mt-2 flex justify-end text-[12px]"
+                    style={{ fontFamily: mono, color: "var(--cs-ink-soft, rgba(0,0,0,0.6))" }}
+                >
+                    <a
+                        href={openHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline underline-offset-2"
+                    >
+                        Open full screen
+                    </a>
+                </div>
             </div>
         </div>
     )

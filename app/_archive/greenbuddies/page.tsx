@@ -213,7 +213,7 @@ export default function GreenBuddiesPage() {
             </Step>
 
             <Shot
-              src="/projects/gb-camera.svg"
+              src="/projects/gb-camera.webp"
               alt="Plant identification card"
             />
 
@@ -230,7 +230,7 @@ export default function GreenBuddiesPage() {
             </Step>
 
             <Shot
-              src="/projects/gb-feed.svg"
+              src="/projects/gb-feed.webp"
               alt="Classroom feed and PlantDex"
             />
 

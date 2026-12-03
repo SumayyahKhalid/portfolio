@@ -81,8 +81,8 @@ export default function FailureMuseumPage() {
                 { id: "define", label: "Define" },
                 { id: "ideate", label: "Ideate" },
                 { id: "design", label: "Design" },
+                { id: "try", label: "Try it" },
                 { id: "outcome", label: "Outcome" },
-              { id: "try", label: "Try it" },
               ]}
             />
           </div>
@@ -559,6 +559,19 @@ export default function FailureMuseumPage() {
             />
           </section>
 
+          <Section id="try" ruled>
+            <SectionHeader
+              title="Try it yourself"
+              intro="This is our Figma prototype. Click around and see what you find."
+            />
+            <PrototypeEmbed
+              src="https://embed.figma.com/proto/RllWpP6UGbTiCvNHiEH70h/THE-FAILURE-MUSEUM?node-id=4418-169&starting-point-node-id=4418%3A169&page-id=0%3A1&scaling=contain&content-scaling=fixed&hide-ui=1&hotspot-hints=1&embed-host=share"
+              openHref="https://www.figma.com/proto/RllWpP6UGbTiCvNHiEH70h/THE-FAILURE-MUSEUM?node-id=4418-169&starting-point-node-id=4418%3A169&page-id=0%3A1&scaling=contain&content-scaling=fixed"
+              poster="/projects/fm/final-welcome.webp"
+              alt="The Failure Museum prototype"
+            />
+          </Section>
+
           <Section id="outcome" ruled>
             <SectionHeader title="Outcome" />
             <Body>
@@ -578,19 +591,6 @@ export default function FailureMuseumPage() {
               I&apos;d test the add exhibit flow with real students, and try a
               private option to see if people write more honestly.
             </Body>
-          </Section>
-
-          <Section id="try" ruled>
-            <SectionHeader
-              title="Try it yourself"
-              intro="This is our Figma prototype. Click around and see what you find."
-            />
-            <PrototypeEmbed
-              src="https://embed.figma.com/proto/RllWpP6UGbTiCvNHiEH70h/THE-FAILURE-MUSEUM?node-id=4418-169&starting-point-node-id=4418%3A169&page-id=0%3A1&scaling=scale-down&content-scaling=fixed&hide-ui=1&hotspot-hints=1&embed-host=share"
-              openHref="https://www.figma.com/proto/RllWpP6UGbTiCvNHiEH70h/THE-FAILURE-MUSEUM?node-id=4418-169&starting-point-node-id=4418%3A169&page-id=0%3A1&scaling=scale-down&content-scaling=fixed"
-              poster="/projects/fm/final-welcome.webp"
-              alt="The Failure Museum prototype"
-            />
           </Section>
 
           <div className="h-16" />
@@ -617,8 +617,8 @@ export default function FailureMuseumPage() {
               { id: "define", label: "Define" },
               { id: "ideate", label: "Ideate" },
               { id: "design", label: "Design" },
-              { id: "outcome", label: "Outcome" },
               { id: "try", label: "Try it" },
+              { id: "outcome", label: "Outcome" },
             ]}
           />
         </DesktopWindow>

@@ -262,7 +262,7 @@ export default function FailureMuseumPage() {
 
             <SubHead>Getting specific</SubHead>
             <Body>
-              Our mentor kept asking who exactly this was for, so we narrowed it
+              We had to keep asking ourselves who exactly this was for, so we narrowed it
               down step by step.
             </Body>
             <div

@@ -18,6 +18,17 @@ export default function WorkPage() {
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-10 px-6 py-6 md:grid-cols-2 md:px-8">
           <div className="flex flex-col gap-10">
             <ProjectCard
+              src="/projects/datago/cover.webp"
+              alt="DataGo"
+              width={943}
+              height={683}
+              title="DataGo"
+              description="Five years of program stats from a nonprofit, cleaned up and turned into three dashboards for staff, leadership and funders."
+              tags={["Internship", "Summer 2026"]}
+              href="/work/datago"
+            />
+
+            <ProjectCard
               src="/projects/failure-museum.webp"
               alt="The Failure Museum"
               width={943}

@@ -7,10 +7,10 @@ type Item = { id: string; label: string }
 export default function CaseStudyNav({
     items,
     variant = "tabs",
-    font = "var(--font-inconsolata)",
+    font = "var(--font-inter)",
 }: {
     items: Item[]
-    /* Font for the section names, so they can match the case study. */
+    /* Same font on every case study. Only pass this if one ever needs its own. */
     font?: string
     /* "list" is a vertical list (used in its own little window); "tabs" is the bar on top. */
     variant?: "tabs" | "list"
@@ -111,7 +111,7 @@ export default function CaseStudyNav({
                 className="flex w-full overflow-x-auto rounded-[10px]"
                 style={{
                     fontFamily: font,
-                    border: "1px solid var(--cs-line, #C9BD91)",
+                    border: "1px solid #C9BD91",
                 }}
             >
                 {items.map((item, i) => (
@@ -122,18 +122,18 @@ export default function CaseStudyNav({
                         style={{
                             background:
                                 active === item.id
-                                    ? "var(--cs-accent, #C4B183)"
+                                    ? "#C4B183"
                                     : "transparent",
                             borderLeft:
                                 i === 0
                                     ? "none"
-                                    : "1px solid var(--cs-line, #C9BD91)",
+                                    : "1px solid #C9BD91",
                             color: "#000000",
                         }}
                         onMouseEnter={(e) => {
                             if (active !== item.id)
                                 e.currentTarget.style.background =
-                                    "var(--cs-fill, #E6DCB8)"
+                                    "#E6DCB8"
                         }}
                         onMouseLeave={(e) => {
                             if (active !== item.id)

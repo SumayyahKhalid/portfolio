@@ -17,6 +17,16 @@ import {
   DecisionGrid,
 } from "../../components/CaseStudy";
 
+const sections = [
+  { id: "context", label: "Context" },
+  { id: "research", label: "Research" },
+  { id: "problem", label: "Problem" },
+  { id: "ideate", label: "Ideate" },
+  { id: "solution", label: "Solution" },
+  { id: "design", label: "Design" },
+  { id: "reflect", label: "Reflect" },
+];
+
 export default function EchoPage() {
   return (
     <DesktopChrome>
@@ -24,11 +34,11 @@ export default function EchoPage() {
         title={
           <SoundLink href="/work" className="flex items-center gap-3">
             <ArrowLeft size={22} strokeWidth={2.5} />
-            Back.
+            <span style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}>Back</span>
           </SoundLink>
         }
         fullHeight
-        className="mx-4 my-6 md:ml-[190px] md:mr-[6%] md:my-[4vh] md:mb-[8vh] md:h-[calc(100vh-12vh-26px)]"
+        className="mx-4 my-6 md:ml-[190px] md:mr-[6%] md:my-[4vh] md:mb-[8vh] md:h-[calc(100vh-12vh-26px)] lg:mr-[calc(2%+214px)]"
       >
         <div
           className="mx-auto max-w-[900px] px-6 py-6 md:px-0"
@@ -41,17 +51,9 @@ export default function EchoPage() {
             } as React.CSSProperties
           }
         >
-          <CaseStudyNav
-            items={[
-              { id: "context", label: "01.Context" },
-              { id: "research", label: "02.Research" },
-              { id: "problem", label: "03.Problem" },
-              { id: "ideate", label: "04.Ideate" },
-              { id: "solution", label: "05.Solution" },
-              { id: "design", label: "06.Design" },
-              { id: "reflect", label: "07.Reflect" },
-            ]}
-          />
+          <div className="lg:hidden">
+            <CaseStudyNav items={sections} />
+          </div>
 
           <Image
             src="/projects/echo-hero.webp"
@@ -402,6 +404,18 @@ export default function EchoPage() {
           </Section>
         </div>
       </DesktopWindow>
+
+      <div
+        className="fixed z-20 hidden w-[190px] lg:block"
+        style={{ top: "calc(26px + 4vh)", right: "2%" }}
+      >
+        <DesktopWindow
+          title={<span style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}>Sections</span>}
+          titleSize="sm"
+        >
+          <CaseStudyNav variant="list" items={sections} />
+        </DesktopWindow>
+      </div>
     </DesktopChrome>
   );
 }

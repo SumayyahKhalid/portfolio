@@ -106,7 +106,7 @@ export function Body({ children }: { children: React.ReactNode }) {
     return (
         <Reveal>
             <p
-                className="mt-6 text-[16px] leading-[1.75]"
+                className="mt-6 text-[length:var(--cs-body-size,16px)] leading-[1.75]"
                 style={{ fontFamily: sans, color: "var(--cs-ink, #000000)" }}
             >
                 {children}
@@ -508,7 +508,12 @@ export function Clip({ src, caption }: { src: string; caption?: string }) {
 /* Final screens with a switch to see the wireframe underneath each one. */
 export function ScreenToggle({
     screens,
+    width = 1440,
+    height = 1024,
 }: {
+    /* Size of the screens, so nothing gets cropped. */
+    width?: number
+    height?: number
     screens: {
         label: string
         title: string
@@ -525,7 +530,7 @@ export function ScreenToggle({
         <Reveal>
             <div
                 className="mx-auto mt-12"
-                style={{ maxWidth: "min(100%, calc((88vh - 290px) * 1440 / 1024))" }}
+                style={{ maxWidth: `min(100%, calc((88vh - 290px) * ${width} / ${height}))` }}
             >
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-wrap gap-2" role="tablist">
@@ -578,8 +583,11 @@ export function ScreenToggle({
                 </div>
 
                 <div
-                    className="relative mt-5 aspect-[1440/1024] w-full overflow-hidden rounded-[14px] bg-white"
-                    style={{ border: "1px solid var(--cs-line)" }}
+                    className="relative mt-5 w-full overflow-hidden rounded-[var(--cs-radius,14px)] bg-white"
+                    style={{
+                        border: "1px solid var(--cs-line)",
+                        aspectRatio: `${width} / ${height}`,
+                    }}
                 >
                     <Image
                         key={s.final}
@@ -632,6 +640,7 @@ export function PrototypeEmbed({
     height = 1024,
     space = "150px",
     phone = false,
+    desktop = false,
 }: {
     /* Not needed any more, the embed is built from openHref. Kept so older pages still work. */
     src?: string
@@ -645,6 +654,8 @@ export function PrototypeEmbed({
     space?: string
     /* Draws a simple phone bezel around mobile prototypes. */
     phone?: boolean
+    /* Draws a thin dark screen border around desktop prototypes. */
+    desktop?: boolean
 }) {
     const [live, setLive] = useState(false)
     const [hovering, setHovering] = useState(false)
@@ -677,15 +688,23 @@ export function PrototypeEmbed({
                         className={
                             phone
                                 ? "rounded-[40px] p-[9px] shadow-[0_18px_40px_rgba(31,42,22,0.25)]"
-                                : ""
+                                : desktop
+                                  ? "rounded-[16px] p-[1.5px] shadow-[0_18px_40px_rgba(8,28,52,0.35)]"
+                                  : ""
                         }
-                        style={phone ? { background: "#1F2A16" } : undefined}
+                        style={
+                            phone
+                                ? { background: "#1F2A16" }
+                                : desktop
+                                  ? { background: "#0B0B0D" }
+                                  : undefined
+                        }
                     >
                         <div
-                            className={`relative w-full overflow-hidden bg-white ${phone ? "rounded-[31px]" : "rounded-[24px]"}`}
+                            className={`relative w-full overflow-hidden bg-white ${phone ? "rounded-[31px]" : desktop ? "rounded-[13.5px]" : "rounded-[24px]"}`}
                             style={{
                                 aspectRatio: `${width} / ${height}`,
-                                border: phone ? undefined : "1px solid var(--cs-line)",
+                                border: phone || desktop ? undefined : "1px solid var(--cs-line)",
                                 // Makes Safari clip the Figma embed to the rounded corners too
                                 isolation: "isolate",
                                 WebkitMaskImage: "-webkit-radial-gradient(white, black)",
@@ -744,6 +763,7 @@ export function PrototypeEmbed({
                                 background: "#B9CBA4",
                                 border: "1px solid #000000",
                                 borderRadius: 999,
+                                textShadow: "none",
                                 padding: "6px 16px",
                                 fontFamily: "var(--font-inconsolata)",
                                 fontWeight: 700,

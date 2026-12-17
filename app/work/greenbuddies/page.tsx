@@ -54,7 +54,7 @@ export default function GreenBuddiesPage() {
         title={
           <SoundLink href="/work" className="flex items-center gap-3">
             <ArrowLeft size={22} strokeWidth={2.5} />
-            <span style={{ fontFamily: sans, fontWeight: 600 }}>Back</span>
+            <span style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}>Back</span>
           </SoundLink>
         }
         fullHeight
@@ -80,7 +80,7 @@ export default function GreenBuddiesPage() {
           }
         >
           <div className="lg:hidden">
-            <CaseStudyNav items={sections} font="var(--font-gb-sans)" />
+            <CaseStudyNav items={sections} />
           </div>
 
           {/* Overview */}
@@ -545,13 +545,12 @@ export default function GreenBuddiesPage() {
       >
         <DesktopWindow
           title={
-            <span style={{ fontFamily: sans, fontWeight: 600 }}>Sections</span>
+            <span style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}>Sections</span>
           }
           titleSize="sm"
         >
           <CaseStudyNav
             variant="list"
-            font="var(--font-gb-sans)"
             items={sections}
           />
         </DesktopWindow>

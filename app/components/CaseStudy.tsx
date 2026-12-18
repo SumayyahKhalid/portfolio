@@ -689,7 +689,7 @@ export function PrototypeEmbed({
                             phone
                                 ? "rounded-[40px] p-[9px] shadow-[0_18px_40px_rgba(31,42,22,0.25)]"
                                 : desktop
-                                  ? "rounded-[16px] p-[1.5px] shadow-[0_18px_40px_rgba(8,28,52,0.35)]"
+                                  ? "rounded-[16px] p-[2.5px] shadow-[0_18px_40px_rgba(8,28,52,0.35)]"
                                   : ""
                         }
                         style={

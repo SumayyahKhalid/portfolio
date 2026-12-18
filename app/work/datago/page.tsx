@@ -149,6 +149,10 @@ export default function DataGoPage() {
                 </div>
               </div>
             </div>
+            <Caption>
+              Indus&apos;s real data is private, so I rebuilt everything on
+              this page in Figma with sample numbers.
+            </Caption>
 
             <dl
               className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4"
@@ -226,24 +230,26 @@ export default function DataGoPage() {
               intro="While I was building the master sheet, I noticed programs weren't counting the same way. Some counted every visit as a client. Others only counted new sign-ups."
             />
             <Figure
-              src="one-month"
-              alt="The same month counted two ways: 11 clients if you count visits, 2 clients if you only count new sign-ups"
+              src="one-person"
+              alt="One client visits 3 times. Program A counts every visit and reports 3 clients served. Program B counts only new people and reports 1."
               width={2016}
-              height={1064}
-              caption="This is the one I remember best. A chart built on both of these would look fine and be completely wrong."
+              height={1140}
+              caption="This is the one I remember best. Both programs used the same words, so nobody noticed until the totals didn't add up."
             />
 
             <div className="mt-14 grid grid-cols-1 items-center gap-8 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:gap-12">
               <Board
-                src="kpi-steps"
+                src="steps-v2"
                 alt="The steps I repeated for each department, from pulling the numbers to locking the definition"
-                width={826}
-                height={1134}
+                width={1170}
+                height={1080}
               />
               <div>
                 <SubHead>So I went and asked</SubHead>
                 <Body>
-                  We only met with our consultant once a week, so instead of waiting, I went to the departments myself, like healthcare and newcomer services, to ask what each KPI was measuring.
+                  We only met with our consultant once a week, so instead of
+                  waiting, I went to the departments myself, like healthcare and
+                  newcomer services, to ask what each KPI was measuring.
                 </Body>
                 <Body>
                   Most of the people I talked to weren&apos;t technical. Once I
@@ -275,7 +281,7 @@ export default function DataGoPage() {
               intro="A program worker and a funder don't open a dashboard for the same reason. I sorted out what each group needed to know, and that decided what went on each screen."
             />
             <Figure
-              src="who-uses-it"
+              src="audiences-v2"
               alt="Questions from program staff, department leads, leadership and funders, matched to a dashboard"
               width={1794}
               height={1825}
@@ -380,7 +386,7 @@ export default function DataGoPage() {
               </Count>
             </div>
             <Figure
-              src="how-it-connects"
+              src="pipeline-v2"
               alt="How it all connects: monthly reports, KPI audit, master sheet, three dashboards"
               width={2004}
               height={918}
